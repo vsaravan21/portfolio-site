@@ -192,6 +192,27 @@ a:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
 .links .sig .heart { width: .85em; height: .75em; color: var(--s-accent); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 760px) { .links .sig { margin-left: 0; flex-basis: 100%; } }
+
+/* name letters bob when you hover the wordmark */
+.g-brand { cursor: default; }
+.g-brand .w { display: inline-block; white-space: pre; }
+.g-brand:hover .w { animation: bob .55s cubic-bezier(.3,.7,.4,1.4) both; animation-delay: calc(var(--k) * 28ms); }
+@keyframes bob { 40% { transform: translateY(-7px) rotate(-4deg); } 100% { transform: none; } }
+
+/* rows wipe up into place once a card's title starts typing, and lean in on hover */
+.card .rows li, .card .links { clip-path: inset(0 0 100% 0); transform: translateY(16px); transition: clip-path .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(.35s + var(--k, 0) * 110ms); }
+.card.in .rows li, .card.in .links { clip-path: inset(-20px -40px -20px -40px); transform: none; }
+.card .rows li { position: relative; }
+.card .rows li::before { content: ""; position: absolute; left: 0; top: 50%; width: 0; height: 2px; margin-top: -1px; background: currentColor; transition: width .35s cubic-bezier(.2,.7,.2,1); }
+.card .rows li > .n { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) {
+  .card .rows li:hover::before { width: 18px; }
+  .card .rows li:hover > .n { transform: translateX(28px); font-style: italic; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-brand:hover .w { animation: none; }
+  .card .rows li, .card .links { clip-path: none; transform: none; transition: none; }
+}
 </style>
 </head>
 <body>
@@ -406,6 +427,34 @@ a:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
     glide(targetY(el));
     history.replaceState(null, '', a.getAttribute('href'));
   }));
+})();
+</script>
+<script>
+// Wordmark letters bob on hover; card rows wipe in once the card is halfway up the screen.
+(function () {
+  const brand = document.querySelector('.g-brand');
+  if (brand) {
+    let k = 0;
+    const wrap = node => Array.from(node.childNodes).forEach(c => {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        for (const ch of c.textContent) { const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--k', k++); s.textContent = ch; f.appendChild(s); }
+        c.replaceWith(f);
+      } else wrap(c);
+    });
+    brand.setAttribute('aria-label', brand.textContent);
+    wrap(brand);
+  }
+  const cards = Array.from(document.querySelectorAll('.card'));
+  cards.forEach(c => c.querySelectorAll('.rows li').forEach((li, i) => li.style.setProperty('--k', i)));
+  const check = () => cards.forEach(c => {
+    const top = c.getBoundingClientRect().top;
+    if (top < innerHeight * .5) c.classList.add('in');
+    else if (top > innerHeight * .95) c.classList.remove('in');
+  });
+  addEventListener('scroll', () => requestAnimationFrame(check), { passive: true });
+  addEventListener('resize', check);
+  check();
 })();
 </script>
 </body>
