@@ -234,6 +234,139 @@ a:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
   animation: v-draw 1.5s cubic-bezier(.6,.1,.3,1) .15s forwards, v-fill .5s ease 1.45s forwards; }
 @keyframes v-draw { to { stroke-dashoffset: 0; } }
 @keyframes v-fill { to { fill: #F3E6DD; stroke: #F3E6DD; stroke-width: 0; } }
+
+/* hover dash sits on the name's first line, not the middle of a wrapped row */
+.card .rows li::before { top: calc(13px + .775 * clamp(18px, 1.8vw, 22px)); }
+@media (max-width: 760px) { .card .rows li::before { top: calc(9px + .775 * 17px); } }
+/* ---- mini pages: a row opens a quiet sheet in its card's color ---- */
+.rows li.opens { cursor: pointer; outline: none; }
+.rows li.opens > .n { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+.rows li.opens:focus-visible > .n { text-decoration-color: currentColor; }
+.sheet { position: fixed; inset: 0; z-index: 90; visibility: hidden; pointer-events: none; }
+.sheet.open { visibility: visible; pointer-events: auto; }
+.sheet .scrim { position: absolute; inset: 0; background: rgba(28,22,24,.5); opacity: 0; transition: opacity .5s; }
+.sheet.open .scrim { opacity: 1; }
+.sheet .panel { position: absolute; inset: 14px 0 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); color: var(--fg); border-radius: 22px 22px 0 0; transform: translateY(104%); transition: transform .7s cubic-bezier(.77,0,.18,1); }
+.sheet.open .panel { transform: none; }
+.sheet .xbar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; padding: 16px clamp(20px, 4vw, 48px); background: var(--bg); }
+.sheet .x { appearance: none; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 50%; background: none; color: inherit; cursor: pointer; opacity: .8; transition: background .2s, color .2s, opacity .2s; }
+.sheet .x svg { width: 16px; height: 16px; }
+.sheet .x:hover { opacity: 1; background: var(--fg); color: var(--bg); }
+.sheet .body { width: min(100%, 1000px); margin: 0 auto; padding: clamp(8px, 4vh, 40px) clamp(20px, 4vw, 48px) 90px; }
+.sh-title { margin: 0; font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(48px, 8vw, 104px); line-height: .9; letter-spacing: -0.04em; }
+.sh-meta { margin: 14px 0 0; font-size: 14px; opacity: .6; }
+.sh-text { max-width: 36em; margin: clamp(28px, 5vh, 48px) 0 0; }
+.sh-sub { margin: 1.6em 0 .45em; font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -0.02em; }
+.sh-sub:first-child { margin-top: 0; }
+.sh-sub span { font-style: normal; font-family: var(--sans); font-size: 14px; letter-spacing: 0; opacity: .55; }
+.sh-note { margin-top: 1.8em !important; font-style: italic; opacity: .8; }
+.sh-text p { margin: 0 0 1em; font-family: var(--serif); font-weight: 300; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; }
+.deck { margin-top: clamp(36px, 7vh, 64px); }
+.deck-view { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--fg) 6%, var(--bg)); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 12px 40px rgba(40,25,20,.12); cursor: pointer; user-select: none; }
+.deck-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.deck-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 14px; }
+.deck-arrows { display: flex; gap: 4px; }
+.deck-nav button { appearance: none; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 50%; background: none; color: inherit; cursor: pointer; opacity: .8; transition: background .2s, color .2s, opacity .2s; }
+.deck-nav button svg { width: 16px; height: 16px; }
+.deck-nav button:hover:not(:disabled) { opacity: 1; background: var(--fg); color: var(--bg); }
+.deck-nav button:disabled { opacity: .25; cursor: default; }
+.deck-nav span { opacity: .6; font-variant-numeric: tabular-nums; }
+.photos { margin-top: clamp(36px, 7vh, 64px); }
+.ph-lead { margin: 0 0 18px; font-family: var(--serif); font-weight: 300; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; }
+.strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.strip::-webkit-scrollbar { display: none; }
+.strip img { flex: none; height: clamp(260px, 46vh, 440px); aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; scroll-snap-align: start; background: color-mix(in srgb, var(--fg) 6%, var(--bg)); }
+.sh-links { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: clamp(40px, 7vh, 64px); font-size: 15px; }
+.sh-links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (max-width: 760px) { .sheet .panel { inset: 8px 0 0; } .deck-view { border-radius: 6px; } }
+@media (prefers-reduced-motion: reduce) { .sheet .panel, .sheet .scrim { transition: none; } }
+
+/* hover a word in the intro to peek at a photo */
+.peek { text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-underline-offset: .18em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); cursor: default; transition: text-decoration-color .25s; }
+.peek:hover, .peek.on { text-decoration-color: currentColor; }
+#peekimg { position: fixed; left: 0; top: 0; z-index: 60; width: clamp(160px, 18vw, 260px); height: auto; border-radius: 12px; pointer-events: none; opacity: 0; transform: translate3d(-999px, 0, 0); box-shadow: 0 18px 40px rgba(40,25,20,.28); transition: opacity .25s ease; will-change: transform; }
+#peekimg.show { opacity: 1; }
+
+.strip.single img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 1.25; object-fit: cover; }
+
+.strip.natural img { aspect-ratio: auto; width: auto; object-fit: contain; }
+
+.sheet .body.solo { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; align-items: start; align-content: center; row-gap: clamp(24px, 5vh, 48px); }
+.sheet .body.solo .solo-head { grid-column: 1 / -1; }
+.sheet .body.solo .sh-text { margin-top: 0; }
+.sheet .body.solo .sh-sub { margin-top: 0; }
+@media (max-width: 760px) { .sheet .body.solo .sh-text { margin-top: 22px; } }
+
+/* pop-ups take the exact size and place of the card they came from */
+.sheet .panel { inset: auto; left: var(--px, 0); top: var(--py, 14px); width: var(--pw, 100%); height: var(--ph, calc(100% - 14px)); border-radius: 24px; padding: clamp(20px, 3vw, 40px); overflow: hidden; transform: translateY(calc(100vh - var(--py, 14px))); opacity: 1; transition: transform .75s cubic-bezier(.77,0,.18,1); box-shadow: 0 -18px 50px rgba(0,0,0,.28); }
+.sheet.open .panel { transform: none; opacity: 1; }
+.sheet .xbar { position: absolute; top: clamp(14px, 2.2vw, 30px); right: clamp(14px, 2.2vw, 30px); padding: 0; background: none; z-index: 3; }
+.sheet .body { width: 100%; height: 100%; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(24px, 4vw, 60px); align-items: center; }
+.sheet .col-a, .sheet .col-b { min-height: 0; max-height: 100%; overflow-y: auto; scrollbar-width: none; }
+.sheet .col-a::-webkit-scrollbar, .sheet .col-b::-webkit-scrollbar { display: none; }
+.sh-title { font-size: clamp(40px, 5.6vw, 84px); }
+.sh-text { margin-top: clamp(16px, 3vh, 30px); }
+.sh-text p { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; }
+.sh-sub { font-size: clamp(20px, 1.9vw, 26px); margin-top: 1.1em; }
+.deck { margin-top: 0; }
+.photos { margin-top: 0; }
+.ph-lead { margin-bottom: 14px; font-size: clamp(16px, 1.3vw, 19px); }
+.strip img { height: clamp(220px, 50vh, 460px); }
+.sh-links { margin-top: clamp(18px, 3vh, 28px); font-size: 14px; }
+@media (max-width: 760px) {
+  .sheet .panel { padding: 18px; overflow-y: auto; }
+  .sheet .body { display: block; height: auto; }
+  .sheet .col-a, .sheet .col-b { max-height: none; overflow: visible; }
+  .sheet .col-b { margin-top: 28px; }
+  .sh-title { font-size: 40px; padding-right: 48px; }
+  .strip img { height: 300px; }
+}
+</style>
+<style>
+/* click a hero word to step through its photos */
+.peek { cursor: pointer; }
+#sheet-album .panel { left: var(--px); top: var(--py); width: var(--pw); height: var(--ph); }
+#sheet-album .body { grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); align-items: stretch; }
+#sheet-album .col-a { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 4px; }
+.al-wrap { height: 100%; box-sizing: border-box; padding-top: 52px; }
+.al-grid { height: 100%; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 16px; }
+.al-grid::-webkit-scrollbar { display: none; }
+.al-page { flex: 0 0 100%; height: 100%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; scroll-snap-align: start; }
+.al-page .wide { grid-column: 1 / -1; }
+.al-page .full { grid-column: 1 / -1; grid-row: 1 / -1; }
+.al-page:has(.full) { display: flex; align-items: center; justify-content: center; }
+.al-tile.full { width: auto; height: auto; max-width: 100%; background: none; }
+.al-tile.full img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(min(100vh - 48px, 600px) - 132px); object-fit: contain; border-radius: 10px; }
+.al-tile .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 18px 16px; background: linear-gradient(to top, rgba(28,22,24,.82), rgba(28,22,24,0)); color: #F3E6DD; opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
+.al-tile .cap b { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(20px, 2vw, 26px); margin-bottom: 4px; }
+.al-tile .cap span { font-size: 14px; line-height: 1.45; opacity: .9; }
+.al-hov { min-height: 5.5em; margin-bottom: 18px; opacity: 0; transform: translateY(6px); transition: opacity .3s ease, transform .3s ease; }
+.al-hov.on { opacity: 1; transform: none; }
+.al-hov b { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(20px, 1.9vw, 26px); margin-bottom: 4px; }
+.al-hov span { display: block; font-size: 14px; line-height: 1.5; opacity: .8; max-width: 24em; }
+@media (min-width: 761px) { .al-tile .cap { display: none; } }
+@media (max-width: 760px) { .al-hov { display: none; } }
+@media (hover: none) { .al-tile .cap { opacity: 1; transform: none; } }
+@media (max-width: 760px) { .al-page:has(.full) { display: flex; align-items: center; } .al-tile.full { width: 100%; height: auto; } .al-tile.full img { height: auto; } .al-tile.full { overflow: visible; background: none; } .al-tile.full img { border-radius: 10px; } .al-tile .cap { position: static; padding: 14px 2px 0; background: none; color: var(--fg); } .al-tile .cap span { font-size: 14px; } }
+.al-tile { position: relative; min-height: 0; border-radius: 10px; overflow: hidden; background: #74515A; }
+.al-tile .lbl { position: absolute; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 92%, transparent); color: var(--fg); font-size: 12px; letter-spacing: .02em; }
+.al-tile.empty { display: grid; place-items: center; }
+.al-tile.empty .lbl { position: static; background: none; color: #F3E6DD; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(22px, 2.4vw, 32px); }
+.al-page img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 10px; display: block; background: color-mix(in srgb, var(--fg) 6%, var(--bg)); }
+#sheet-album .deck-nav { margin-top: 0; }
+#sheet-album .col-a { container-type: inline-size; }
+#sheet-album .sh-title { font-size: clamp(32px, 30cqi, 84px); white-space: nowrap; }
+@media (max-width: 760px) { #sheet-album .sh-title { font-size: 40px; } }
+.al-blurb { margin: 18px 0 0; max-width: 22em; font-family: var(--serif); font-weight: 300; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.45; }
+.al-blurb:empty { display: none; }
+@media (max-width: 760px) {
+  .al-blurb { margin-top: 8px; font-size: 17px; }
+  #sheet-album .panel { overflow: hidden; }
+  #sheet-album .body { display: flex; flex-direction: column-reverse; height: 100%; gap: 18px; }
+  #sheet-album .col-a { flex: none; }
+  #sheet-album .col-b { flex: 1; margin-top: 0; min-height: 0; }
+  .al-wrap { padding-top: 44px; }
+}
 </style>
 </head>
 <body>
@@ -255,7 +388,7 @@ a:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
     </ul>
   </nav>
   <div class="g-body wrap">
-    <p>Hi, I&rsquo;m Varsha. I&rsquo;m a Stanford CS grad and incoming APM at Databricks, interested in people, products, and how the two fit together.</p>
+    <p>Hi, I&rsquo;m Varsha. I&rsquo;m a <span class="peek" data-peek="peek/stanford.webp">Stanford</span> CS grad and incoming APM at Databricks, interested in <span class="peek" data-peek="peek/people.webp">people</span>, <span class="peek" data-peek="peek/products.webp">products</span>, and how the two fit together.</p>
   </div>
 </header>
 
@@ -265,9 +398,9 @@ a:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
     <h2 class="c-title">Selected <em>Work</em></h2>
     <ul class="rows">
       <li><span class="n">Databricks</span><span class="d">Joining as an Associate Product Manager in February</span><span class="y">2027</span></li>
-      <li><span class="n">Microsoft</span><span class="d">Shipped app discoverability improvements in Windows Search and prototyped generative UI experiences</span><span class="y">2025&ndash;26</span></li>
-      <li><span class="n">Omnyra</span><span class="d">Co-founded an AI biosecurity platform backed by the FBI and DIU</span><span class="y">2025</span></li>
-      <li><span class="n">Rubrik</span><span class="d">Built AI threat-hunting tools and planned Rubrik&rsquo;s expansion into virtualization</span><span class="y">2024</span></li>
+      <li class="opens" data-sheet="microsoft" tabindex="0" role="button" aria-haspopup="dialog"><span class="n">Microsoft</span><span class="d">Shipped app discoverability improvements in Windows Search and prototyped generative UI experiences</span><span class="y">2025&ndash;26</span></li>
+      <li class="opens" data-sheet="omnyra" tabindex="0" role="button" aria-haspopup="dialog"><span class="n">Omnyra</span><span class="d">Co-founded an AI biosecurity platform backed by the FBI and DIU</span><span class="y">2025</span></li>
+      <li class="opens" data-sheet="rubrik" tabindex="0" role="button" aria-haspopup="dialog"><span class="n">Rubrik</span><span class="d">Built AI threat-hunting tools and planned Rubrik&rsquo;s expansion into virtualization</span><span class="y">2024</span></li>
     </ul>
   </section>
 
@@ -298,7 +431,7 @@ a:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
     <ul class="rows">
       <li><span class="n">Finishing</span><span class="d">My last few weeks at Stanford before my master&rsquo;s wraps</span></li>
       <li><span class="n">Reconnecting</span><span class="d">With long-lost hobbies: painting and reading for fun again</span></li>
-      <li><span class="n">Planning</span><span class="d">A few trips before I start work!!</span></li>
+      <li><span class="n">Travelling</span><span class="d">To a few new places before I start at Databricks</span></li>
     </ul>
   </section>
 
@@ -366,7 +499,7 @@ a:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
     const step = () => {
       st.n++;
       show(t, st.n, true);
-      if (st.n < t.length) st.timer = setTimeout(step, cards[i].id === 'contact' ? (3500 - 120) / t.length : 70);
+      if (st.n < t.length) st.timer = setTimeout(step, cards[i].id === 'contact' ? (1800 - 120) / t.length : 70);
       else { st.timer = null; setTimeout(() => { if (st.n >= t.length) show(t, st.n, false); }, 1600); }
     };
     st.timer = setTimeout(step, 120);
@@ -511,6 +644,261 @@ a:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
   addEventListener('scroll', () => requestAnimationFrame(check), { passive: true });
   addEventListener('resize', check);
   check();
+})();
+</script>
+<div class="sheet" id="sheet-omnyra" role="dialog" aria-modal="true" aria-labelledby="sh-omnyra-t" style="--bg:#F3E6DD;--fg:#1F2230">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="xbar"><button class="x" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button></div>
+    <div class="body"><div class="col-a">
+      <h2 class="sh-title" id="sh-omnyra-t">Omnyra</h2>
+      <p class="sh-meta">Co-founder &middot; 2025</p>
+      <div class="sh-text">
+        <p>AI biodesign tools make it easier to engineer new pathogens, but today&rsquo;s screening only catches sequences that are already known.</p>
+        <p>Omnyra uses custom-trained protein language models to flag threats by what they do, not what they look like, with a triage dashboard that explains every flag.</p>
+        <p>We built it in Stanford&rsquo;s Hacking for Defense, mentored by the FBI and DIU, after 100+ interviews across government, industry and academia.</p>
+      </div>
+      </div><div class="col-b">
+      <p class="ph-lead">View our end of class pitch deck</p>
+      <div class="deck" id="deck" data-n="31">
+        <div class="deck-view" id="deckview" title="Next slide"><img id="deckimg" src="deck/01.webp" alt="Omnyra deck, slide 1"></div>
+        <div class="deck-nav"><span id="dcount">1 / 31</span><div class="deck-arrows"><button id="dprev" aria-label="Previous slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="dnext" aria-label="Next slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+      </div>
+      <div class="sh-links">
+        <a href="https://www.h4d.us/success-stories/team-omnyra-crgwl-bsm6f-34gmm-trfk5" target="_blank" rel="noopener">H4D spotlight<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="https://arxiv.org/abs/2510.15975" target="_blank" rel="noopener">Our paper<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="images/Omnyra%20-%20H4D%20Presentation%20(1).pdf" target="_blank" rel="noopener">Deck as PDF<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div></div>
+  </div>
+</div>
+<div class="sheet" id="sheet-microsoft" role="dialog" aria-modal="true" aria-labelledby="sh-ms-t" style="--bg:#F3E6DD;--fg:#1F2230">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="xbar"><button class="x" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button></div>
+    <div class="body"><div class="col-a">
+      <h2 class="sh-title" id="sh-ms-t">Microsoft</h2>
+      <p class="sh-meta">Product Manager Intern &middot; 2025 &amp; 2026</p>
+      <div class="sh-text">
+        <h3 class="sh-sub">Windows Search <span>&middot; 2025</span></h3>
+        <p>Users expect Search to find what&rsquo;s already on their PC, but things like Recycle Bin, This PC and restart didn&rsquo;t reliably show up, and some installed apps were invisible altogether. I took system-component search from spec to Insider flighting, and worked with the Installer and Store teams so apps become searchable automatically instead of leaving users to fix it.</p>
+        <h3 class="sh-sub">Windows AI Experiences <span>&middot; 2026</span></h3>
+        <p>Personalizing Windows today means configuring what&rsquo;s already there. What if it could be tailor-made for you? I helped shape a generative UI capability that turns plain-language intent into interactive desktop experiences: I scoped the MVP, designed the guardrails and layout grammar that keep outputs reliable, and made the flow conversational.</p>
+      </div>
+      </div><div class="col-b">
+      <div class="photos">
+        <p class="ph-lead">&hellip;and spent my weekends falling for Seattle.</p>
+        <div class="strip" id="strip"><img src="seattle/01.webp" alt="Seattle Great Wheel" loading="lazy"><img src="seattle/02.webp" alt="Hammering Man outside the Seattle Art Museum" loading="lazy"><img src="seattle/03.webp" alt="Space Needle" loading="lazy"><img src="seattle/04.webp" alt="Chihuly glass sculpture" loading="lazy"><img src="seattle/05.webp" alt="Chihuly glasshouse" loading="lazy"><img src="seattle/06.webp" alt="Seattle Storm game at Climate Pledge Arena" loading="lazy"><img src="seattle/07.webp" alt="Pike Place heart sign" loading="lazy"><img src="seattle/08.webp" alt="Waterfall below Mount Rainier" loading="lazy"><img src="seattle/09.webp" alt="Mountain view in the Cascades" loading="lazy"></div>
+        <div class="deck-nav"><span></span><div class="deck-arrows"><button id="sprev" aria-label="Previous photos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="snext" aria-label="Next photos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+<div class="sheet" id="sheet-rubrik" role="dialog" aria-modal="true" aria-labelledby="sh-rb-t" style="--bg:#F3E6DD;--fg:#1F2230">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="xbar"><button class="x" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button></div>
+    <div class="body"><div class="col-a">
+      <h2 class="sh-title" id="sh-rb-t">Rubrik</h2>
+      <p class="sh-meta">Product Manager Intern &middot; 2024</p>
+      <div class="sh-text">
+        <h3 class="sh-sub">AI Threat Hunting</h3>
+        <p>Security teams are buried in alerts, and Rubrik&rsquo;s often arrived without enough context to act on, especially for analysts who never log into Rubrik. I defined and shipped three threat-hunting plugins that bring Rubrik&rsquo;s anomaly data into Microsoft Copilot for Security, so analysts can summarize and triage Rubrik events where they already work.</p>
+        <h3 class="sh-sub">Virtualization</h3>
+        <p>As companies rethink VMware, Rubrik was getting ready to protect workloads on Red Hat OpenShift Virtualization. I dug into usage data, market sentiment and competitors to help shape a 12-month go-to-market strategy for the partnership.</p>
+      </div>
+      </div><div class="col-b">
+      <div class="photos">
+        <p class="ph-lead">&hellip;and met some amazing people along the way.</p>
+        <div class="strip single" id="strip-rb"><img src="rubrik/01.webp" alt="Rubrik interns on the office balcony" loading="lazy"><img src="rubrik/02.webp" alt="Rubrik intern photo booth strip" loading="lazy"><img src="rubrik/03.webp" alt="Rubrik intern class group photo" loading="lazy"></div>
+        <div class="deck-nav"><span id="rbcount">1 / 3</span><div class="deck-arrows"><button data-sp="strip-rb" data-dir="-1" aria-label="Previous photos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-sp="strip-rb" data-dir="1" aria-label="Next photos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+      </div>
+    </div></div>
+    </div>
+  </div>
+</div>
+<script>
+// Mini pages: rows with data-sheet open a sheet; Esc, the scrim or Close dismiss it. Arrow keys flip the deck.
+(function () {
+  let openEl = null, lastFocus = null;
+  let fromCard = null;
+  function fit() {
+    if (!openEl || !fromCard) return;
+    const pn = openEl.querySelector('.panel');
+    let r = fromCard.getBoundingClientRect();
+    if (r.top > innerHeight - 100 || r.bottom < 100) r = { left: Math.max(0, (innerWidth - Math.min(innerWidth - 32, 1240)) / 2), top: 22, width: Math.min(innerWidth - 32, 1240), height: innerHeight - 44 };
+    pn.style.setProperty('--px', r.left + 'px'); pn.style.setProperty('--py', Math.max(8, r.top) + 'px');
+    pn.style.setProperty('--pw', r.width + 'px'); pn.style.setProperty('--ph', Math.min(r.height, innerHeight - Math.max(8, r.top) - 8) + 'px');
+  }
+  addEventListener('resize', fit);
+  function open(id, row) {
+    const el = document.getElementById('sheet-' + id); if (!el) return;
+    lastFocus = document.activeElement; openEl = el; fromCard = row && row.closest('.card'); fit();
+    el.querySelectorAll('.panel, .col-a, .col-b').forEach(n => { n.scrollTop = 0; });
+    el.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    setTimeout(() => el.querySelector('.x').focus({ preventScroll: true }), 400);
+  }
+  function close() {
+    if (!openEl) return; openEl.classList.remove('open'); document.documentElement.style.overflow = ''; openEl = null;
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('[data-sheet]').forEach(r => {
+    r.addEventListener('click', () => open(r.dataset.sheet, r));
+    r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(r.dataset.sheet, r); } });
+  });
+  document.querySelectorAll('.sheet [data-close]').forEach(b => b.addEventListener('click', close));
+
+  const deck = document.getElementById('deck'); if (!deck) return;
+  const N = +deck.dataset.n, img = document.getElementById('deckimg'), count = document.getElementById('dcount');
+  const prev = document.getElementById('dprev'), next = document.getElementById('dnext');
+  const src = i => 'deck/' + String(i).padStart(2, '0') + '.webp';
+  let i = 1;
+  function go(k) {
+    i = Math.min(N, Math.max(1, k));
+    img.src = src(i); img.alt = 'Omnyra deck, slide ' + i;
+    count.textContent = i + ' / ' + N; prev.disabled = i === 1; next.disabled = i === N;
+    if (i < N) new Image().src = src(i + 1);
+  }
+  prev.addEventListener('click', () => go(i - 1));
+  next.addEventListener('click', () => go(i + 1));
+  document.getElementById('deckview').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); go(e.clientX - r.left < r.width * .3 ? i - 1 : i + 1); });
+  let x0 = null;
+  deck.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  deck.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1); x0 = null; });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') close();
+    else if (openEl && e.key === 'ArrowRight') go(i + 1);
+    else if (openEl && e.key === 'ArrowLeft') go(i - 1);
+  });
+  go(1);
+})();
+(function () {
+  const st = document.getElementById('strip'); if (!st) return;
+  const p = document.getElementById('sprev'), n = document.getElementById('snext');
+  const step = () => (st.querySelector('img').getBoundingClientRect().width + 12);
+  const upd = () => { p.disabled = st.scrollLeft < 4; n.disabled = st.scrollLeft + st.clientWidth > st.scrollWidth - 4; };
+  p.addEventListener('click', () => st.scrollBy({ left: -step(), behavior: 'smooth' }));
+  n.addEventListener('click', () => st.scrollBy({ left: step(), behavior: 'smooth' }));
+  st.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+  document.getElementById('sheet-microsoft').addEventListener('transitionend', upd);
+  setTimeout(upd, 50);
+})();
+document.querySelectorAll('[data-sp]').forEach(btn => {
+  const st = document.getElementById(btn.dataset.sp), d = +btn.dataset.dir;
+  const single = st.classList.contains('single');
+  btn.addEventListener('click', () => st.scrollBy({ left: d * (single ? st.clientWidth + 12 : Math.max(200, st.clientWidth * .7)), behavior: 'smooth' }));
+});
+(function () {
+  const st = document.getElementById('strip-rb'), c = document.getElementById('rbcount'); if (!st || !c) return;
+  const n = st.querySelectorAll('img').length;
+  const upd = () => { const i = Math.round(st.scrollLeft / (st.clientWidth + 12)); c.textContent = (i + 1) + ' / ' + n;
+    document.querySelectorAll('[data-sp=strip-rb]').forEach(b => { b.disabled = (+b.dataset.dir < 0 && i === 0) || (+b.dataset.dir > 0 && i === n - 1); }); };
+  st.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+})();
+</script>
+<img id="peekimg" alt="" aria-hidden="true">
+<script>
+// Intro words with data-peek show a small photo that trails the cursor (tap on touch screens).
+(function () {
+  const img = document.getElementById('peekimg'), words = document.querySelectorAll('.peek');
+  words.forEach(w => { const i = new Image(); i.src = w.dataset.peek; });
+  let tx = 0, ty = 0, x = 0, y = 0, raf = 0, active = null, hideT = 0;
+  const loop = () => {
+    x += (tx - x) * .18; y += (ty - y) * .18;
+    const tilt = Math.max(-8, Math.min(8, (tx - x) * .08));
+    img.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + (tilt - 3) + 'deg)';
+    raf = (Math.abs(tx - x) > .3 || Math.abs(ty - y) > .3) ? requestAnimationFrame(loop) : 0;
+  };
+  const aim = (cx, cy) => {
+    const w = img.offsetWidth || 220, h = img.offsetHeight || 220;
+    tx = Math.min(innerWidth - w - 12, cx + 24); ty = Math.min(innerHeight - h - 12, Math.max(12, cy - h * .5));
+    if (!raf) raf = requestAnimationFrame(loop);
+  };
+  const show = (w, cx, cy) => {
+    active = w; words.forEach(o => o.classList.toggle('on', o === w));
+    if (img.getAttribute('src') !== w.dataset.peek) img.src = w.dataset.peek;
+    if (!img.classList.contains('show')) { aim(cx, cy); x = tx; y = ty + 14; }
+    img.classList.add('show'); aim(cx, cy);
+  };
+  const hide = () => { active = null; img.classList.remove('show'); words.forEach(o => o.classList.remove('on')); };
+  words.forEach(w => {
+    w.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(w, e.clientX, e.clientY); });
+    w.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && active === w) aim(e.clientX, e.clientY); });
+    w.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+    w.addEventListener('click', e => {
+      const r = w.getBoundingClientRect(); clearTimeout(hideT);
+      if (active === w) { hide(); return; }
+      show(w, r.left, r.bottom + 10); hideT = setTimeout(hide, 2600);
+    });
+  });
+  addEventListener('scroll', () => { if (active) hide(); }, { passive: true });
+})();
+</script>
+<div class="sheet" id="sheet-album" role="dialog" aria-modal="true" aria-labelledby="al-t" style="--bg:#F3E6DD;--fg:#2F2226">
+  <div class="scrim" data-aclose></div>
+  <div class="panel">
+    <div class="xbar"><button class="x" data-aclose aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button></div>
+    <div class="body"><div class="col-a">
+      <div><h2 class="sh-title" id="al-t"></h2><p class="al-blurb" id="al-b"></p></div>
+      <div class="al-foot"><div class="al-hov" id="al-h"><b></b><span></span></div><div class="deck-nav"><span id="al-n">1 / 3</span><div class="deck-arrows"><button id="alprev" aria-label="Previous photos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="alnext" aria-label="Next photos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+    </div><div class="col-b"><div class="al-wrap"><div class="al-grid" id="al-grid"></div></div></div></div>
+  </div>
+</div>
+<script>
+// Hero words: hover peeks at the first photo; click opens the album and steps through the rest.
+(function () {
+  const A = {"stanford": ["Stanford", [{"f": "stanford-1", "pos": "48% 40%"}, {"f": "stanford-2", "pos": "50% 38%"}, {"f": "stanford-4", "pos": "62% 42%"}, {"f": "stanford-5", "pos": "55% 8%"}, {"f": "stanford-3", "pos": "50% 42%", "wide": 1}, {"f": "stanford-6", "pos": "50% 62%", "wide": 1}], "The most magical four years, and I\u2019m leaving with amazing people and beautiful memories."], "people": ["People", [{"f": "people-1", "pos": "50% 55%"}, {"f": "people-6", "pos": "50% 55%"}, {"f": "people-2", "pos": "50% 45%"}, {"f": "people-5", "pos": "50% 50%"}, {"f": "people-3", "pos": "48% 62%", "wide": 1}, {"f": "people-4", "pos": "50% 70%", "wide": 1}], "Some of my best days are just spent with people I love, and I\u2019m lucky to be surrounded by such kind, inspiring ones."], "products": ["Products", [{"f": "products-1", "lbl": "Omnyra", "d": "AI-powered DNA screening that catches threats today\u2019s tools miss.", "pos": "60% 50%", "full": 1}, {"f": "products-2", "lbl": "level up.", "d": "Build essential interpersonal skills through bite-sized experiences.", "pos": "60% 50%", "full": 1}, {"f": "products-3", "lbl": "Fine-tuning GPT-2", "d": "Efficiently adapting one language model across multiple tasks.", "full": 1}, {"f": "products-6", "lbl": "Life Dashboard", "d": "My calendar, to-dos, goals, reading and trips, all in one place.", "pos": "0% 0%", "full": 1}, {"f": "products-4", "lbl": "Whisk(ers)", "d": "A cozy escape-room puzzle game built around exploration and problem solving.", "full": 1}, {"f": "products-5", "lbl": "let them eat cake.", "d": "A social deduction party game about playful deception and bonding.", "full": 1}], "I love building new products and tinkering with side projects. Here are a few favorites."]};
+  const el = document.getElementById('sheet-album'), pn = el.querySelector('.panel');
+  const t = document.getElementById('al-t'), n = document.getElementById('al-n'), grid = document.getElementById('al-grid');
+  const prev = document.getElementById('alprev'), next = document.getElementById('alnext');
+  let cur = null, last = null, pages = 1; const hov = document.getElementById('al-h');
+  const src = k => 'album/' + k + '.webp';
+  function fit() {
+    const w = Math.min(innerWidth - 32, 1000), h = Math.min(innerHeight - 48, innerWidth < 760 ? 760 : 600);
+    pn.style.setProperty('--px', (innerWidth - w) / 2 + 'px'); pn.style.setProperty('--py', (innerHeight - h) / 2 + 'px');
+    pn.style.setProperty('--pw', w + 'px'); pn.style.setProperty('--ph', h + 'px');
+  }
+  const page = () => Math.round(grid.scrollLeft / (grid.clientWidth + 16));
+  function upd() { const i = page(); const tl = grid.children[i] && grid.children[i].querySelector('[data-d]'); if (tl) { if (hov.querySelector('b').textContent !== tl.dataset.lbl) { hov.querySelector('b').textContent = tl.dataset.lbl; hov.querySelector('span').textContent = tl.dataset.d; } hov.classList.add('on'); } else hov.classList.remove('on'); n.textContent = (i + 1) + ' / ' + pages; prev.disabled = i === 0; next.disabled = i >= pages - 1; }
+  function go(d) { grid.scrollTo({ left: (page() + d) * (grid.clientWidth + 16), behavior: 'smooth' }); }
+  function build(key) {
+    const list = A[key][1]; grid.innerHTML = ''; pages = 0; let pg = null, used = 4;
+    list.forEach(it => {
+      const need = it.full ? 4 : it.wide ? 2 : 1;
+      if (used + need > 4) { pg = document.createElement('div'); pg.className = 'al-page'; grid.appendChild(pg); pages++; used = 0; }
+      let node;
+      if (it.f) { node = new Image(); node.src = src(it.f); node.alt = it.lbl || ''; node.decoding = 'async'; if (it.pos) node.style.objectPosition = it.pos; }
+      if (it.lbl) {
+        const t = document.createElement('div'); t.className = 'al-tile' + (it.f ? '' : ' empty');
+        if (node) t.appendChild(node);
+        if (it.d) { const c = document.createElement('div'); c.className = 'cap'; const b = document.createElement('b'); b.textContent = it.lbl; const d = document.createElement('span'); d.textContent = it.d; c.append(b, d); t.appendChild(c); }
+        else { const l = document.createElement('span'); l.className = 'lbl'; l.textContent = it.lbl; t.appendChild(l); }
+        if (it.d) { t.dataset.lbl = it.lbl; t.dataset.d = it.d; }
+        node = t;
+      }
+      if (it.wide) node.classList.add('wide'); if (it.full) node.classList.add('full');
+      pg.appendChild(node); used += need;
+    });
+    grid.scrollLeft = 0; upd();
+  }
+  grid.addEventListener('scroll', upd, { passive: true });
+  function open(key) {
+    const pk = document.getElementById('peekimg'); if (pk) pk.classList.remove('show');
+    last = document.activeElement; cur = key; hov.classList.remove('on'); t.textContent = A[key][0]; document.getElementById('al-b').textContent = A[key][2] || ''; fit(); build(key);
+    el.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    setTimeout(() => el.querySelector('.x').focus({ preventScroll: true }), 400);
+  }
+  function close() { if (!cur) return; el.classList.remove('open'); document.documentElement.style.overflow = ''; cur = null; if (last) last.focus({ preventScroll: true }); }
+  document.querySelectorAll('.peek').forEach(w => {
+    const key = w.dataset.peek.split('/').pop().replace('.webp', '');
+    w.setAttribute('role', 'button'); w.tabIndex = 0;
+    w.addEventListener('click', e => { e.stopImmediatePropagation(); open(key); }, true);
+    w.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(key); } });
+  });
+  el.querySelectorAll('[data-aclose]').forEach(b => b.addEventListener('click', close));
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  addEventListener('keydown', e => { if (!cur) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); });
+  addEventListener('resize', () => { if (cur) { fit(); upd(); } });
 })();
 </script>
 </body>
