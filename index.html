@@ -321,6 +321,7 @@ a:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
   .sh-title { font-size: 40px; padding-right: 48px; }
   .strip img { height: 300px; }
 }
+.sheet .body.empty { display: block; }
 </style>
 <style>
 /* click a hero word to step through its photos */
@@ -438,10 +439,10 @@ em, i { font-style: normal; }
     <div class="c-head"><span><b>02</b></span></div>
     <h2 class="c-title">In the <em>Classroom</em></h2>
     <ul class="rows">
-      <li><span class="n">CS 177<small class="sub">Introduction to Product Management</small></span><span class="d">Teaching 70+ students customer discovery, MVP scoping, prototyping, and go-to-market</span><span class="y">Fall 2026</span></li>
-      <li><span class="n">MS&amp;E 297<small class="sub">Solving National Security Issues with the Lean Launchpad</small></span><span class="d">Coached 8 teams using Lean Startup to build national security and dual-use technology</span><span class="y">Spring 2026</span></li>
-      <li><span class="n">ENGR 103<small class="sub">Introduction to Public Speaking</small></span><span class="d">Coached 80+ students on narrative, persuasive, and technical communication</span><span class="y">2025&ndash;2026</span></li>
-      <li><span class="n">Inspirit AI<small class="sub">AI &amp; ML program for high school students</small></span><span class="d">Taught 2 cohorts the basics of AI/ML, then mentored week-long project builds</span><span class="y">Summer 2026</span></li>
+      <li class="opens" data-sheet="cs177" tabindex="0" role="button" aria-haspopup="dialog"><span class="n">CS 177<small class="sub">Introduction to Product Management</small></span><span class="d">Teaching 70+ students customer discovery, MVP scoping, prototyping, and go-to-market</span><span class="y">Fall 2026</span></li>
+      <li class="opens" data-sheet="mse297" tabindex="0" role="button" aria-haspopup="dialog"><span class="n">MS&amp;E 297<small class="sub">Solving National Security Issues with the Lean Launchpad</small></span><span class="d">Coached 8 teams using Lean Startup to build national security and dual-use technology</span><span class="y">Spring 2026</span></li>
+      <li class="opens" data-sheet="engr103" tabindex="0" role="button" aria-haspopup="dialog"><span class="n">ENGR 103<small class="sub">Introduction to Public Speaking</small></span><span class="d">Coached 80+ students on narrative, persuasive, and technical communication</span><span class="y">2025&ndash;2026</span></li>
+      <li class="opens" data-sheet="inspirit" tabindex="0" role="button" aria-haspopup="dialog"><span class="n">Inspirit AI<small class="sub">AI &amp; ML program for high school students</small></span><span class="d">Taught 2 cohorts the basics of AI/ML, then mentored week-long project builds</span><span class="y">Summer 2026</span></li>
     </ul>
   </section>
 
@@ -745,6 +746,46 @@ em, i { font-style: normal; }
       </div>
     </div></div>
     </div>
+  </div>
+</div>
+<div class="sheet" id="sheet-cs177" role="dialog" aria-modal="true" aria-labelledby="sh-cs177-t" style="--bg:#E9BFAF;--fg:#2A1E1C">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="xbar"><button class="x" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button></div>
+    <div class="body empty"><div class="col-a">
+      <h2 class="sh-title" id="sh-cs177-t">CS 177</h2>
+      <p class="sh-meta">Introduction to Product Management &middot; Fall 2026</p>
+    </div></div>
+  </div>
+</div>
+<div class="sheet" id="sheet-mse297" role="dialog" aria-modal="true" aria-labelledby="sh-mse297-t" style="--bg:#E9BFAF;--fg:#2A1E1C">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="xbar"><button class="x" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button></div>
+    <div class="body empty"><div class="col-a">
+      <h2 class="sh-title" id="sh-mse297-t">MS&amp;E 297</h2>
+      <p class="sh-meta">Solving National Security Issues with the Lean Launchpad &middot; Spring 2026</p>
+    </div></div>
+  </div>
+</div>
+<div class="sheet" id="sheet-engr103" role="dialog" aria-modal="true" aria-labelledby="sh-engr103-t" style="--bg:#E9BFAF;--fg:#2A1E1C">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="xbar"><button class="x" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button></div>
+    <div class="body empty"><div class="col-a">
+      <h2 class="sh-title" id="sh-engr103-t">ENGR 103</h2>
+      <p class="sh-meta">Introduction to Public Speaking &middot; 2025&ndash;2026</p>
+    </div></div>
+  </div>
+</div>
+<div class="sheet" id="sheet-inspirit" role="dialog" aria-modal="true" aria-labelledby="sh-inspirit-t" style="--bg:#E9BFAF;--fg:#2A1E1C">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="xbar"><button class="x" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button></div>
+    <div class="body empty"><div class="col-a">
+      <h2 class="sh-title" id="sh-inspirit-t">Inspirit AI</h2>
+      <p class="sh-meta">AI &amp; ML program for high school students &middot; Summer 2026</p>
+    </div></div>
   </div>
 </div>
 <script>
